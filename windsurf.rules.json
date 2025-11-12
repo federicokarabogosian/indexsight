@@ -1,0 +1,64 @@
+{
+  "project": {
+    "name": "IndexSight",
+    "description": "Serverless platform to extract and interpret mortgage index data from PDF documents using AWS Textract and Java 21 Lambdas.",
+    "language": "java",
+    "java": {
+      "version": "21",
+      "framework": "spring-boot",
+      "springBootVersion": "3.3.0"
+    }
+  },
+  "architecture": {
+    "style": "serverless",
+    "runtime": "aws-lambda",
+    "sdk": "aws-sdk-v2",
+    "services": ["s3", "textract", "dynamodb"],
+    "futureIntegrations": ["bedrock", "gemini", "comprehend"]
+  },
+  "codeStyle": {
+    "namingConvention": "camelCase",
+    "packageBase": "com.indexsight",
+    "indent": 4,
+    "lineLength": 120,
+    "annotations": {
+      "prefer": ["@Service", "@Component", "@Configuration"],
+      "avoid": ["@RestController"] 
+    }
+  },
+  "guidelines": {
+    "preferRecordsForDtos": true,
+    "preferImmutability": true,
+    "avoidFrameworkBloat": true,
+    "testingFramework": "junit5",
+    "buildTool": "gradle",
+    "useDependencyInjection": "spring-context",
+    "avoid": [
+      "heavy OCR libraries like Tesseract",
+      "synchronous blocking calls to external APIs"
+    ],
+    "prefer": [
+      "asynchronous AWS clients",
+      "JSON-based configuration",
+      "logging via slf4j"
+    ]
+  },
+  "modules": [
+    {
+      "name": "indexsight-lambda",
+      "description": "Lambda function triggered by S3 to process PDF documents via Textract.",
+      "dependencies": [
+        "software.amazon.awssdk:s3",
+        "software.amazon.awssdk:textract",
+        "software.amazon.awssdk:dynamodb"
+      ]
+    },
+    {
+      "name": "indexsight-core",
+      "description": "Core logic for parsing and normalizing extracted index data.",
+      "dependencies": [
+        "org.springframework.boot:spring-boot-starter"
+      ]
+    }
+  ]
+}
